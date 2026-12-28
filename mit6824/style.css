@@ -71,3 +71,79 @@ dialog{width:min(90vw,680px);padding:24px 28px 27px;color:var(--ink);box-shadow:
 @media(max-width:480px){nav svg{display:none}.module{padding:14px 12px}.art{width:46px;top:10px}.bar{gap:5px}.tabs button{padding:5px 8px}#sources .tabs button{padding:5px 6px;font-size:12px}.module h3{font-size:15px}.module b{font-size:10px}.panel{border-radius:13px}.row p{font-size:13px}.stepBtns button{padding:9px 4px}.sequence{width:99%}}
 @media(prefers-reduced-motion:reduce){animateMotion{display:none}.module{transition:none}}
 @media(min-width:961px) and (max-height:800px){.head{height:64px}.intro{margin:22px 0 18px}.intro p{margin-top:5px}.bar{padding-top:14px}.network,.sequence{max-height:47vh}#controls{height:57px}#explain{padding:23px 26px}#explain h2{margin:13px 0 9px}.code{margin:15px 0}.stepBtns{padding-top:17px}.crumb{margin-top:16px}.crumb+.intro{margin-top:8px}}
+.labhead{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.labhead>span{font:14px Consolas,monospace;color:var(--sub)}
+.labtabs{display:grid;grid-template-columns:repeat(5,1fr);height:auto;gap:10px}
+.labtabs a{align-items:flex-start;flex-direction:column;gap:4px;background:#101d30;border:1px solid #26384f;border-radius:12px;font-size:17px;padding:14px 19px;white-space:normal;color:#d5e3f5;font-weight:600}
+.labtabs small,.prose article b,.comparison b{font:600 13px/1.6 Consolas,monospace;color:var(--muted);letter-spacing:1.2px}
+.labtabs a[aria-current],.labtabs a:hover{background:#113032;border-color:#287e78;color:var(--a)}
+.labtabs a[aria-current] small,.prose article b,.comparison b{color:var(--a)}
+.labintro{margin:28px 0 20px}.labintro p{margin-top:8px;font-size:16px}
+.labdemo{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(345px,1fr);scroll-margin-top:18px}
+.labscene{display:flex;flex-direction:column;background:radial-gradient(ellipse at center,#1428407a,transparent),radial-gradient(circle,#36506c60 .75px,transparent 1px) 0 0/19px 19px,#0c182a}
+#labpic{display:flex;align-items:center;justify-content:center;padding:14px 4% 6px;flex:1}
+#labpic svg{width:100%;max-height:355px;display:block}
+#framebar{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:13px 0;gap:10px;color:var(--sub);font-size:14px}
+#framebar button{font:16px Consolas,monospace;border-radius:50%;width:33px;height:33px;border:1px solid #3a5069;background:#142339}
+#framebar button.now{background:var(--a);color:#081523;border-color:var(--a)}
+#framebar span{margin-right:6px}
+#commentary{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,36px);border-left:1px solid #283b54;background:linear-gradient(130deg,#132238,#101b2d)}
+#commentary h2{margin:14px 0 10px;font-size:23px}
+#commentary p{font-size:16px}
+.rule{border-left:3px solid #3fb7a3;padding:11px 15px;margin-top:18px;background:#0d2931;color:#b8d5dc;line-height:1.8;font-size:14.5px;border-radius:0 8px 8px 0}
+.rule strong{display:block;color:var(--a);margin-bottom:4px}
+.labbody{margin:26px auto;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,3fr);max-width:1210px;gap:24px;align-items:start}
+.chapterNav{display:grid;position:sticky;top:18px;padding:16px 11px;max-height:calc(100vh - 36px);overflow-y:auto}
+.chapterNav h3{padding:6px 11px 13px;color:#e2edfa;font-size:17px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.chapterNav button{text-align:left;justify-content:flex-start;padding:10px 11px;border-radius:6px;font-size:14px;color:#b8cbe1}
+.chapterNav button:hover,.chapterNav button:focus-visible{background:#162d3c}
+.chapterNav button:last-child{color:var(--a)}
+.prose,.reading>*{min-width:0}
+.prose .block{padding:30px clamp(23px,3vw,48px)}
+.prose article section,.prose>section{scroll-margin-top:25px}
+.prose article section+section{margin-top:32px;padding-top:30px;border-top:1px solid #2a394d}
+.prose article h2,.comparison h2{margin:8px 0 17px;font-size:23px}
+.prose p,.comparison p{line-height:2.05;font-size:16.5px;color:#c4d1e1;text-align:justify;overflow-wrap:anywhere}
+.prose h3,.comparison h3{margin:26px 0 8px;color:#dbe8fa;font-size:18px;overflow-wrap:anywhere}
+.prose dl{display:grid;grid-template-columns:minmax(126px,auto) 1fr;gap:12px 24px;margin:20px 0 0}
+.prose dt{color:#8de7da;font-weight:600}.prose dd{margin:0;color:#b7c8dc;line-height:1.8}
+.prose pre{font:15px/1.95 Consolas,'Microsoft YaHei',monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px 21px;border:1px solid #263952;color:#aadaff;background:#0b1628;border-radius:10px;margin:18px 0 0}
+.prose details{margin:25px 0;padding:17px 20px;border:1px solid #35536d;border-radius:10px;background:#14273b}
+.prose summary{cursor:pointer;color:#9ae9dc;font-size:16px;line-height:1.8}
+.prose details p{margin:13px 0 0}.prose .end{padding:0 3px;gap:14px}
+.comparison>p:last-child{margin-bottom:0}
+.traces{display:grid;gap:10px;margin:22px 0}
+.traces>div{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr;align-items:center;gap:8px;color:var(--sub)}
+.traces strong{grid-column:1/-1;color:#aec9f3;font-size:14px}
+.traces span{background:#192d49;color:#c5daf7;text-align:center;padding:10px 3px;border-radius:7px;font-size:14px;overflow-wrap:anywhere}
+.traces>div+div strong{color:var(--a)}
+.traces>div+div span{background:#153338;color:#a0e6db}
+.traces svg{justify-self:center}
+@media(min-width:961px) and (max-height:800px){.labhead .intro{margin:15px 0}.labhead h1{font-size:28px}.labintro{margin:18px 0 14px}.labintro p{margin-top:4px;font-size:15px}.labtabs a{padding:9px 15px}.labintro h2{font-size:21px}#commentary{padding:20px 24px}#labpic svg{max-height:285px}#framebar{padding:9px 0}.rule{margin-top:12px}}
+@media(max-width:1080px){.labtabs a{font-size:15px;padding:11px}.labbody{gap:16px}.labscene .tabs button{padding:6px 11px}.labscene .bar{padding:14px 14px 0}}
+@media(max-width:960px){.labdemo{grid-template-columns:1fr}#commentary{border-top:1px solid var(--line);border-left:none}.labtabs{gap:6px}.labtabs a{font-size:14px;padding:10px}.labbody{display:block}.chapterNav{position:static;margin-bottom:18px;max-height:none;grid-template-columns:1fr 1fr}.chapterNav h3{grid-column:1/-1}.labhead>span{display:none}.labintro h2{font-size:21px}.labintro p{font-size:15px}.labscene{min-width:0}#labpic{padding:12px 3%}.labscene .bar{flex-wrap:wrap}}
+@media(max-width:760px){.labtabs{display:flex;overflow-x:auto;justify-content:initial;gap:8px;padding-bottom:7px;scrollbar-width:thin}.labtabs a{min-width:126px;white-space:nowrap;font-size:15px}.labtabs small{font-size:12px}.labintro{margin:14px 0 17px}.labdemo{grid-template-columns:minmax(0,1fr)}.labscene .bar{padding:12px 9px 0}.labscene .tabs{flex-wrap:wrap}.labscene .tabs button{padding:5px 7px;font-size:12px}#labpic{padding:12px 1% 4px}#framebar{padding:9px 0}#commentary{padding:20px}.labbody{margin-top:15px}.prose .block{padding:22px 18px}.prose p,.comparison p,#commentary p{font-size:15.5px}.prose article h2,.comparison h2,#commentary h2{font-size:20px}.prose dl{display:block}.prose dt{margin-top:12px}.prose pre{padding:13px;font-size:14px}.chapterNav{display:block;padding:10px 12px}.chapterNav button{display:flex;width:100%;padding:7px 11px}.traces>div{gap:3px;grid-template-columns:1fr 13px 1fr 13px 1fr}.traces span{font-size:13px}.prose .flow{flex-wrap:wrap}.prose article section+section{margin-top:24px;padding-top:24px}}
+
+@media(min-width:961px) and (max-height:800px){
+ .labhead .intro>div{display:flex;gap:20px;align-items:center}
+ .labhead .intro p{margin:0}
+ .labintro{margin:14px 0 12px}
+ #labpic svg{max-height:clamp(235px,36vh,280px)}
+ #labpic{padding-block:7px}
+ #commentary p{font-size:15px;line-height:1.8}
+ #commentary h2{margin:9px 0 7px;font-size:21px}
+ #commentary .stepBtns{padding-top:12px}
+ .rule{line-height:1.68;font-size:14px;padding:8px 13px}
+}
+@media(max-width:760px){
+ .labtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .labtabs a{grid-column:span 2;min-width:0;align-items:center;font-size:13px;gap:1px;padding:7px 1px}
+ .labtabs a:nth-child(n+4){grid-column:span 3}
+ .labtabs small{font-size:11px}
+ .labscene .bar{gap:4px}.labscene .tabs{gap:0;padding:2px}
+ .labscene .tabs button{padding-inline:5px}
+ #labpic svg text{font-size:21px}
+ #labpic svg text[font-size="16"]{font-size:19px}
+ .labintro h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){#labpic circle:has(animateMotion),.sequence circle:has(animateMotion),.network g:has(>animateMotion){display:none}}

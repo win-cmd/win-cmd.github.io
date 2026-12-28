@@ -105,7 +105,7 @@ function learn(t){
  app.innerHTML=`<div class="crumb"><a href="#courses">课程目录</a> / <a href="#courses/${t.m}">${modules[t.m]}</a> / ${pad(idx+1)}</div>`+
  head(t.name,t.intro,'<button id="star" data-act="star"></button>')+`
  <section class="demo panel"><div class="scene"><div class="bar"><strong>${icon('route')} 消息时序图</strong>${btn('expand','expand','放大演示')}</div><div id="picture"></div><div id="controls"></div></div><aside id="explain"></aside></section>
- <div class="reading"><div><div class="block panel"><h2>${icon('bulb')} 原理与边界</h2><p>${t.deep}</p></div>
+ <div class="reading"><div>${contrast(t)}
  <div class="block panel quiz"><h2>随堂自测</h2><p>${t.q}</p>${(idx%3===0?[t.no,t.yes]:[t.yes,t.no]).map(v=>`<button data-answer="${v===t.yes}">${v}</button>`).join('')}<div id="feedback" aria-live="polite"></div></div></div>
  <div class="block panel"><h2>对应课程资料</h2>${t.refs.map(r=>refs(r)).join('')}</div></div>
  <div class="end"><button data-act="done" class="primary"></button>${idx+1<topics.length?go(topics[idx+1].id,'下一课 · '+topics[idx+1].name):'<a href="#courses">返回目录</a>'}</div>`
@@ -115,19 +115,6 @@ function updateLesson(){
  $('#star').innerHTML=icon('mark')+(saved.has(lesson.id)?'已收藏':'收藏')
  $('#star').classList.toggle('selected',saved.has(lesson.id))
  $('[data-act="done"]').innerHTML=icon('check')+(done.has(lesson.id)?'已学完 · 撤销':'标记为已学完')
-}
-const labs=[
- ['MapReduce','mr','mr','划分输入 → 分桶 → 汇总','先用单进程词频统计作基准，再启动多个 Worker。记录每个任务的轮次和完成状态，重派后拒绝迟到的旧结果。','让一个 Worker 在写完临时文件后退出。确认协调器能重派，最终结果与基准相同。'],
- ['单机键值服务','kvsrv1','rpc','读版本 → 条件写 → 处理重试','以键的版本为条件执行 Put。首次版本冲突与超时重发后的版本冲突含义不同，重发时第一次更新可能已经成功。','让两个客户端同时基于版本 3 写入，再丢弃赢家的回复。区分 ErrVersion 与 ErrMaybe。'],
- ['Raft 共识','raft1','raft','选举 → 日志复制 → 持久化 → 快照','依次检查同任期只有一个领导者、同索引应用的值一致、崩溃后不重复投票、快照边界正确。每次修改后同时运行前序测试。','断开旧领导者，让多数派选出新领导者并提交新命令，再恢复连接。观察未提交的冲突后缀如何被替换。'],
- ['复制的键值服务','kvraft1','snapshot','提交命令 → 应用状态机 → 保存快照','把请求交给复制状态机，确认应用的请求标识与等待者相同，再返回结果。将键值、版本等恢复所需状态写入快照。','在提议之后立刻切换领导者。旧索引可能被新命令占用，检查旧等待者不会得到别人的成功回复。'],
- ['分片键值服务','shard1','shard','冻结 → 安装 → 清理与更新配置','用配置号约束跨组迁移。先保证无故障迁移，再让控制器能恢复未完成的迁移，并处理并发配置变更。','在安装后、清理前暂停控制器，再重复同一次迁移。检查没有两个组能同时写该分片，且新值没有被旧副本覆盖。']
-]
-function labPage(){
- app.innerHTML=head('实验室','先用节点模拟器验证直觉，再按 MIT 2026 年的五个 Go 实验逐步实现。')+
- `<section class="block panel"><h2>Raft 多数派模拟</h2><p>点击副本切换在线状态。假设在线节点彼此连通、日志相同，并为同一候选者投票。</p><div id="sim"></div></section>
- ${labs.map(([title,slug,id,flow,desc,test],i)=>`<section class="panel block lab"><b>LAB 0${i+1}</b><h2>${title}</h2><div class="flow">${flow.split(' → ').map(v=>'<span>'+v+'</span>').join(icon('right'))}</div><p>${desc}</p><p><strong>故障测试　</strong>${test}</p><div class="links">${go(id,'图解 · '+find(id).name)}${ext('2026/labs/lab-'+slug+'.html','MIT 实验说明')}${ext('2026/labs/guidance.html','实验指导')}</div></section>`).join('')}`
- simulate()
 }
 function simulate(){
  const n=size-offline.size,q=Math.floor(size/2)+1
@@ -144,7 +131,7 @@ function library(){
  if(category==='MIT'){
  html=tabs(['2026 · 6.5840','2020 · 6.824','2022 · 6.824'],years.indexOf(year),'year')+
  `<div class="panel block"><h2>20${year} 春季学期</h2><div class="links">${ext('20'+year+'/schedule.html','官方课表')}${ext('20'+year+'/general.html','课程要求')}${ext('20'+year+'/project.html','期末项目')}${ext('2026/quizzes.html','历年试题与答案')}${year==='26'?ext('2026/questions.html','论文思考题'):''}${ext(year==='26'?'https://pdos.csail.mit.edu/6.824/':'http://nil.csail.mit.edu/6.824/20'+year+'/','MIT 官网')}</div>
- <div class="links">${(year==='26'?labs.map(l=>l[1]):['mr','raft','kvraft','shard']).map((file,i)=>ext('20'+year+'/labs/lab-'+file+'.html','Lab '+(i+1))).join('')}</div>
+ <div class="links">${(year==='26'?guides.map(l=>l.file):['mr','raft','kvraft','shard']).map((file,i)=>ext('20'+year+'/labs/lab-'+file+'.html','Lab '+(i+1))).join('')}</div>
  ${Object.keys(catalog).filter(k=>k.startsWith(year)).map(k=>refs(k,true)).join('')}</div>`
  }else{
  html=extra.filter(v=>v[0]===category).map(([,title,url,body])=>`<div class="panel block"><h2>${title}</h2><p>${body}</p>${ext(url,'打开原文或视频')}</div>`).join('')
@@ -157,8 +144,9 @@ function popup(isSaved){
  modal.showModal()
  function filter(){
  const q=($('dialog input')?.value||'').trim().toLowerCase()
- const list=topics.filter(t=>isSaved?saved.has(t.id):JSON.stringify(t).toLowerCase().includes(q)||modules[t.m].includes(q))
- $('#result').innerHTML=rows(list)||'<p>'+(isSaved?'暂无收藏。打开课程，点击「收藏」即可加入。':'没有匹配的课程，请换一个关键词。')+'</p>'
+ const list=topics.filter(t=>isSaved?saved.has(t.id):JSON.stringify([t,contrasts[t.id]]).toLowerCase().includes(q)||modules[t.m].includes(q))
+ const matches=isSaved?'':guides.map((g,i)=>('lab '+(i+1)+' lab'+(i+1)+' '+JSON.stringify(g)).toLowerCase().includes(q)?`<a class="row" href="#labs/${i+1}"><i class="num">${icon('flask')}</i><div><h3>Lab ${i+1} · ${g.name}</h3><p>${g.title}</p></div>${icon('next',18)}</a>`:'').join('')
+ $('#result').innerHTML=(matches+rows(list))||'<p>'+(isSaved?'暂无收藏。打开课程，点击「收藏」即可加入。':'没有匹配的课程，请换一个关键词。')+'</p>'
  }
  if(!isSaved){$('dialog input').oninput=filter;$('dialog input').focus()}
  filter()
@@ -171,9 +159,9 @@ function render(){
  if(page==='learn'&&find(id))learn(find(id))
  else if(section==='courses')courses(Number(id))
  else if(section==='library')library()
- else if(section==='labs')labPage()
+ else if(section==='labs')labPage(id)
  else home()
- document.title=(lesson?.name||nav.find(v=>v[0]===section)[2])+' · MIT 6.824 分布式系统'
+ document.title=(lesson?.name||(section==='labs'?guides[labIndex].name:'')||nav.find(v=>v[0]===section)[2])+' · MIT 6.824 分布式系统'
  window.scrollTo(0,0)
 }
 function expand(){
@@ -187,6 +175,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset,a=d.act
+ if(section==='labs')workshopAction(d,b)
  if(d.mode!=null){stop();mode=+d.mode;step=0;home();if(document.body.classList.contains('large')){document.body.classList.remove('large');expand()}}
  if(d.step!=null||['prev','next','reset'].includes(a)){stop();step=d.step!=null?+d.step:a==='reset'?0:step+(a==='prev'?-1:1);draw()}
  if(a==='play')play()
@@ -210,6 +199,11 @@ window.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!modal.open)popup(false)}
  if(modal.open)return
  if(e.key==='Escape'&&document.body.classList.contains('large'))expand()
+ if(section==='labs' && ['ArrowRight','ArrowLeft'].includes(e.key)){
+  if(e.key==='ArrowRight'&&frame<3)$('[data-act="labnext"]').click()
+  if(e.key==='ArrowLeft'&&frame>0)$('[data-act="labprev"]').click()
+  return
+ }
  if(e.key==='ArrowRight')$('[data-act="next"]')?.click()
  if(e.key==='ArrowLeft')$('[data-act="prev"]')?.click()
 })
