@@ -5,7 +5,7 @@ const load=k=>{try{return new Set(JSON.parse(localStorage.getItem('ds.'+k)||'[]'
 let done=load('done'),saved=load('saved'),mode=0,step=0,timer,section,lesson,year='26',category='MIT',size=5,offline=new Set([4])
 const persist=(k,set)=>{try{localStorage.setItem('ds.'+k,JSON.stringify([...set]))}catch{}}
 const toggle=(k,set,id)=>{set.has(id)?set.delete(id):set.add(id);persist(k,set)}
-const nav=[['home','map','学习地图'],['courses','book','课程目录'],['labs','flask','实验室'],['library','library','资料库']]
+const nav=[['home','map','学习地图'],['courses','book','课程目录'],['labs','flask','实验室'],['library','library','资料库'],['principles','bulb','原理详解']]
 const btn=(act,key,label,disabled=false)=>`<button data-act="${act}" title="${label}" aria-label="${label}" ${disabled?'disabled':''}>${icon(key)}</button>`
 const tabs=(labels,active,cmd)=>`<div class="tabs">${labels.map((l,i)=>`<button data-${cmd}="${i}" class="${i===active?'on':''}" aria-pressed="${i===active}">${l}</button>`).join('')}</div>`
 const go=(id,text)=>`<a class="jump" href="#learn/${id}">${text||find(id).name} ${icon('right',16)}</a>`
@@ -102,7 +102,7 @@ function refs(key,includeLesson=false){
 function learn(t){
  lesson=t
  const idx=topics.indexOf(t)
- app.innerHTML=`<div class="crumb"><a href="#courses">课程目录</a> / <a href="#courses/${t.m}">${modules[t.m]}</a> / ${pad(idx+1)}</div>`+
+ app.innerHTML=`<div class="crumb"><a href="#courses">课程目录</a> / <a href="#courses/${t.m}">${modules[t.m]}</a> / ${pad(idx+1)} <a class="jump prEntry" href="#principles/${t.id}">${icon('bulb',16)} 阅读本课原理详解</a></div>`+
  head(t.name,t.intro,'<button id="star" data-act="star"></button>')+`
  <section class="demo panel"><div class="scene"><div class="bar"><strong>${icon('route')} 消息时序图</strong>${btn('expand','expand','放大演示')}</div><div id="picture"></div><div id="controls"></div></div><aside id="explain"></aside></section>
  <div class="reading"><div>${contrast(t)}
@@ -146,7 +146,8 @@ function popup(isSaved){
  const q=($('dialog input')?.value||'').trim().toLowerCase()
  const list=topics.filter(t=>isSaved?saved.has(t.id):JSON.stringify([t,contrasts[t.id]]).toLowerCase().includes(q)||modules[t.m].includes(q))
  const matches=isSaved?'':guides.map((g,i)=>('lab '+(i+1)+' lab'+(i+1)+' '+JSON.stringify(g)).toLowerCase().includes(q)?`<a class="row" href="#labs/${i+1}"><i class="num">${icon('flask')}</i><div><h3>Lab ${i+1} · ${g.name}</h3><p>${g.title}</p></div>${icon('next',18)}</a>`:'').join('')
- $('#result').innerHTML=(matches+rows(list))||'<p>'+(isSaved?'暂无收藏。打开课程，点击「收藏」即可加入。':'没有匹配的课程，请换一个关键词。')+'</p>'
+ const articles=isSaved?'':readingResults(q)
+ $('#result').innerHTML=(articles+matches+rows(list))||'<p>'+(isSaved?'暂无收藏。打开课程，点击「收藏」即可加入。':'没有匹配的课程，请换一个关键词。')+'</p>'
  }
  if(!isSaved){$('dialog input').oninput=filter;$('dialog input').focus()}
  filter()
@@ -159,9 +160,10 @@ function render(){
  if(page==='learn'&&find(id))learn(find(id))
  else if(section==='courses')courses(Number(id))
  else if(section==='library')library()
+ else if(section==='principles')principlePage(find(id)||topics[0])
  else if(section==='labs')labPage(id)
  else home()
- document.title=(lesson?.name||(section==='labs'?guides[labIndex].name:'')||nav.find(v=>v[0]===section)[2])+' · MIT 6.824 分布式系统'
+ document.title=(lesson?.name||(section==='principles'?(find(id)||topics[0]).name+' · 原理详解':'')||(section==='labs'?guides[labIndex].name:'')||nav.find(v=>v[0]===section)[2])+' · MIT 6.824 分布式系统'
  window.scrollTo(0,0)
 }
 function expand(){
